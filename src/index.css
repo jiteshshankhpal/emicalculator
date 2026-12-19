@@ -1,13 +1,253 @@
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: "Poppins", sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
+
+img {
+  height: 48px;
+  width: auto;
+}
+
+@media (min-width: 1200px) {
+  img {
+    height: 52px;
+  }
+}
+
+nav {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header ul,
+header .sub {
+  display: none;
+}
+
+header ul {
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hamburger-btn {
+  height: 40px;
+  width: 40px;
+  border: none;
+  background-color: white;
+}
+
+.hamburger {
+  width: 24px;
+  height: 24px;
+  color: rgb(29, 71, 133);
+}
+
+.lang {
+  color: rgb(29, 71, 133);
+  font-weight: 500;
+  border: 1px solid #b5cbea;
+  padding: 0.5rem 0.7rem;
+  border-radius: 1.5rem;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.desktop-lang {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  nav {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .mobile-lang {
+    display: none;
+  }
+
+  .desktop-lang {
+    display: block;
+  }
+
+  header ul,
+  header .sub {
+    display: block;
+  }
+
+  header ul {
+    display: flex;
+  }
+
+  header ul li {
+    color: #4b5563;
+    font-size: 15px;
+  }
+
+  header .sub {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  header .sub a {
+    border: 1px solid rgb(29, 71, 133);
+    border-radius: 1.5rem;
+    color: rgb(29, 71, 133);
+    font-size: 14px;
+    padding: 0.55rem 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  header .sub a:last-child {
+    background-color: #198754;
+    border-color: #198754;
+    color: #fff;
+  }
+
+  .hamburger-btn {
+    display: none;
+  }
+}
+
+header {
+  background: white;
+}
+
+#root {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e7f0ff, #f6f9fd 55%, #e2f6ef);
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(960px, 100% - 32px);
+  margin: clamp(24px, 8vh, 88px) auto;
+  background: white;
+  color: #18375f;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 50px #18375f18;
+}
+
+.calculator section,
+.calculator form {
+  padding: clamp(22px, 4vw, 44px);
+}
+
+.loan-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+
+.loan-inputs h1 {
+  margin: 0 0 14px;
+  font-size: 1.75rem;
+}
+
+.repayment {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background: linear-gradient(135deg, #1d4785, #112e52);
+  color: white;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.repayment h2 {
+  margin: 0 0 8px;
+  color: #d2e3fa;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.repayment strong {
+  margin-bottom: 30px;
+  line-height: 1.25;
+  color: #91efc4;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.repayment p {
+  margin: 0;
+  padding: 18px 0;
+  border-top: 1px solid #ffffff40;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.5;
+}
+
+.repayment p:last-child {
+  padding-bottom: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .calculator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.loan-inputs label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.loan-inputs input {
+  min-width: 0;
+  margin-bottom: 10px;
+  padding: 15px 16px;
+  border: 1px solid #bccde3;
+  border-radius: 10px;
+  background: #f7faff;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.loan-inputs input::placeholder {
+  color: #536985;
+}
+
+.loan-inputs input:focus {
+  background: white;
+  outline: 3px solid #1d47852b;
+  border-color: #1d4785;
+}
+
+.loan-inputs button {
+  margin-top: 6px;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #157347;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.loan-inputs button:hover {
+  background: #105c39;
+}
+
+.loan-inputs button:focus-visible {
+  outline: 3px solid #1d4785;
+  outline-offset: 3px;
+}
+
