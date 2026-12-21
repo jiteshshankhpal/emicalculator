@@ -1,11 +1,11 @@
 import Header from "./components/Header";
-import Main from "./components/Main";
+import "./components/Main";
 
 function App() {
   return (
     <div>
       <Header />
-      <Main />
+      <emi-calculator />
     </div>
   );
 }
